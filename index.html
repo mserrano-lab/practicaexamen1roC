@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa Mundial de la FIFA | Historia y Pasión</title>
+    <style>
+        /* --- REGLAS GENERALES Y VARIABLES --- */
+        :root {
+            --bg-principal: #11141a;
+            --bg-secundario: #1a1f29;
+            --dorado: #dfb15b;
+            --blanco: #ffffff;
+            --gris-texto: #a0aec0;
+            --verde-cesped: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(26, 31, 41, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--dorado);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dorado);
+        }
+
+        /* --- SECCIONES (ESTRUCTURA GENERAL) --- */
+        section {
+            padding: 6rem 2rem 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .titulo-seccion {
+            font-size: 2.5rem;
+            color: var(--dorado);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--verde-cesped);
+            margin: 0.5rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- SECCIÓN INICIO (HERO) --- */
+        #inicio {
+            background: linear-gradient(rgba(17, 20, 26, 0.7), rgba(17, 20, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+        }
+
+        #inicio h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--blanco);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            color: var(--gris-texto);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-accion {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-accion:hover {
+            transform: scale(1.05);
+            background-color: #f0c26b;
+        }
+
+        /* --- SECCIÓN HISTORIA --- */
+        #historia {
+            background-color: var(--bg-secundario);
+        }
+
+        .contenido-historia {
+            max-width: 800px;
+            font-size: 1.1rem;
+            color: var(--gris-texto);
+        }
+
+        .contenido-historia p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- SECCIÓN PALMARÉS (TABLA) --- */
+        #palmares {
+            background-color: var(--bg-principal);
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            max-width: 700px;
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-secundario);
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: rgba(223, 177, 91, 0.05);
+        }
+
+        /* --- SECCIÓN GALERÍA --- */
+        #galeria {
+            background-color: var(--bg-secundario);
+        }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 1rem;
+        }
+
+        .tarjeta-galeria {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 4/3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .tarjeta-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .tarjeta-galeria:hover img {
+            transform: scale(1.1);
+        }
+
+        .pie-imagen {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 1rem;
+            text-align: left;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: var(--bg-principal);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer a {
+            color: var(--dorado);
+            text-decoration: none;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            #inicio h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="logo">Mundial FIFA</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#historia">Historia</a>
+            <a href="#palmares">Palmarés</a>
+            <a href="#galeria">Galería</a>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio">
+        <h1>La Gloria Eterna</h1>
+        <p>Explora la historia, los campeones y los momentos más emblemáticos del torneo de fútbol más importante del planeta.</p>
+        <a href="#historia" class="btn-accion">Comenzar Torneo</a>
+    </section>
+
+    <!-- SECCIÓN HISTORIA -->
+    <section id="historia">
+        <h2 class="titulo-seccion">La Historia</h2>
+        <div class="contenido-historia">
+            <p>Desde su primera edición en Uruguay en 1930, la Copa Mundial de la FIFA ha sido el escenario donde se consagran las leyendas del fútbol internacional. Cada cuatro años, naciones de todos los continentes paralizan el planeta en busca de la ansiada copa dorada.</p>
+            <p>El torneo ha crecido de albergar a 13 selecciones invitadas en sus inicios, a convertirse en un megaevento global que une culturas, desata pasiones inexplicables y rompe récords de audiencia en cada rincón de la Tierra.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PALMARÉS (TABLA) -->
+    <section id="palmares">
+        <h2 class="titulo-seccion">Máximos Campeones</h2>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Selección</th>
+                        <th>Títulos</th>
+                        <th>Años Campeón</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <strong><td>Brasil</td></strong>
+                        <td>5</td>
+                        <td>1958, 1962, 1970, 1994, 2002</td>
+                    </tr>
+                    <tr>
+                        <strong><td>Alemania</td></strong>
+                        <td>4</td>
+                        <td>1954, 1974, 1990, 2014</td>
+                    </tr>
+                    <tr>
+                        <strong><td>Italia</td></strong>
+                        <td>4</td>
+                        <td>1934, 1938, 1982, 2006</td>
+                    </tr>
+                    <tr>
+                        <strong><td>Argentina</td></strong>
+                        <td>3</td>
+                        <td>1978, 1986, 2022</td>
+                    </tr>
+                    <tr>
+                        <strong><td>Francia</td></strong>
+                        <td>2</td>
+                        <td>1998, 2018</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA -->
+    <section id="galeria">
+        <h2 class="titulo-seccion">Momentos Icónicos</h2>
+        <div class="grid-galeria">
+            <div class="tarjeta-galeria">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=500&q=80" alt="Balón de fútbol en el césped">
+                <div class="pie-imagen">La Pasión del Juego</div>
+            </div>
+            <div class="tarjeta-galeria">
+                <img src="https://images.unsplash.com/photo-1431324155629-1a6edd1d126a?auto=format&fit=crop&w=500&q=80" alt="Estadio iluminado de noche">
+                <div class="pie-imagen">Templos del Fútbol</div>
+            </div>
+            <div class="tarjeta-galeria">
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=500&q=80" alt="Celebración de gol">
+                <div class="pie-imagen">El Grito de Gol</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Sitio Fan de la Copa Mundial. Creado para fines informativos.</p>
+        <p>Visita el sitio oficial en <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA.com</a></p>
+    </footer>
+
+</body>
+</html>
